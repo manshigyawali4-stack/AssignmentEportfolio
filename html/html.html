@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HTML — CET138 ePortfolio</title>
+  <meta name="description" content="Semantic HTML: structure, accessible forms, alt text, and table of contents." />
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    .element-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: .75rem;
+    }
+    .element-card {
+      background: var(--bg);
+      border: 1.5px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: .85rem 1rem;
+    }
+    .element-card code { display: block; font-size: .9rem; margin-bottom: .35rem; }
+    .element-card p { font-size: .82rem; color: var(--muted); margin: 0; }
+
+    /* Article styles */
+    .article-wrap { display: grid; grid-template-columns: 220px 1fr; gap: 1.5rem; }
+    @media (max-width: 700px) { .article-wrap { grid-template-columns: 1fr; } }
+
+    .toc-nav ol { padding-left: 1.2rem; }
+    .toc-nav li { margin-bottom: .5rem; }
+    .toc-nav a {
+      color: var(--brand); font-size: .9rem; font-weight: 500;
+      text-decoration: none; padding: .15rem 0;
+      display: block;
+    }
+    .toc-nav a:hover { text-decoration: underline; }
+    .toc-nav a:focus-visible { outline: 3px solid var(--focus); border-radius: 3px; }
+
+    .article-section {
+      padding: 1.25rem 0;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .article-section:last-child { border-bottom: none; }
+    .article-section h4 { margin-bottom: .6rem; }
+
+    .back-top {
+      font-size: .82rem; color: var(--muted);
+      text-decoration: none; font-weight: 500;
+    }
+    .back-top:hover { color: var(--brand); }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <nav aria-label="Primary">
+        <a class="brand" href="../index.html">
+          <span>Manshi Gyawali</span>
+        </a>
+        <ul role="list">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="fullstack.html">Full Stack</a></li>
+          <li><a href="html.html" aria-current="page">HTML</a></li>
+          <li><a href="css.html">CSS</a></li>
+          <li><a href="bootstrap.html">Bootstrap</a></li>
+          <li><a href="js.html">JavaScript</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container" id="top">
+
+    <!-- Hero -->
+    <section class="hero">
+      <p class="section-label">Topic 2 of 5</p>
+      <h1><span class="underline">HTML</span> — giving content meaning, not just shape</h1>
+      <p>HTML's real job isn't to make things look a certain way — that's CSS's job. HTML gives every piece of content a role: this is a heading, this is navigation, this is a form control. That meaning is what makes a page usable by browsers, screen readers, and search engines alike.</p>
+    </section>
+
+    <!-- Concept -->
+    <section aria-labelledby="concept-h" class="section-gap">
+      <p class="section-label">The concept</p>
+      <h2 id="concept-h">Semantic elements and why they matter</h2>
+      <p>A "semantic" element is one that communicates what it contains, not just how it looks. A <code>&lt;nav&gt;</code> tells the browser "this is navigation." A <code>&lt;button&gt;</code> tells it "this can be clicked and is interactive." A <code>&lt;div&gt;</code> tells it nothing at all.</p>
+
+      <div class="element-grid mt-2">
+        <div class="element-card"><code>&lt;header&gt;</code><p>Introductory content for a page or section</p></div>
+        <div class="element-card"><code>&lt;nav&gt;</code><p>A group of navigation links</p></div>
+        <div class="element-card"><code>&lt;main&gt;</code><p>The primary content — one per page</p></div>
+        <div class="element-card"><code>&lt;article&gt;</code><p>Self-contained content that stands alone</p></div>
+        <div class="element-card"><code>&lt;section&gt;</code><p>Thematic grouping with a heading inside</p></div>
+        <div class="element-card"><code>&lt;aside&gt;</code><p>Complementary, related but secondary content</p></div>
+        <div class="element-card"><code>&lt;figure&gt;</code><p>An image, diagram, or code sample with caption</p></div>
+        <div class="element-card"><code>&lt;footer&gt;</code><p>Closing content — author info, links, copyright</p></div>
+      </div>
+
+      <div class="notice mt-2" role="note">
+        <strong>Rule of thumb:</strong> Before reaching for a <code>&lt;div&gt;</code>, ask whether a more descriptive element fits. If yes, use that instead.
+      </div>
+    </section>
+
+    <!-- Demo -->
+    <section aria-labelledby="demo-h" class="section-gap">
+      <p class="section-label">Live demo</p>
+      <h2 id="demo-h">Semantic article with in-page navigation</h2>
+      <p class="help">This mini-article demonstrates a table of contents with anchor links, a figure with alt text, and a grouped accessible form — all with zero JavaScript.</p>
+
+      <div class="demo-box mt-2">
+        <span class="demo-label" aria-hidden="true">📄 Live Demo</span>
+
+        <div class="article-wrap">
+
+          <!-- Table of contents -->
+          <aside aria-labelledby="toc-h">
+            <div class="panel" style="position: sticky; top: 90px;">
+              <h3 id="toc-h" style="font-size: .9rem; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); margin-bottom: .75rem;">On this page</h3>
+              <nav class="toc-nav" aria-label="Article sections">
+                <ol>
+                  <li><a href="#s-intro">Introduction</a></li>
+                  <li><a href="#s-headings">Headings & structure</a></li>
+                  <li><a href="#s-figure">Figure with alt text</a></li>
+                  <li><a href="#s-form">Accessible form</a></li>
+                </ol>
+              </nav>
+              <p class="help mt-1">Keyboard: Tab through links, Shift+Tab to go back.</p>
+            </div>
+          </aside>
+
+          <!-- Article -->
+          <article aria-labelledby="art-h">
+            <h3 id="art-h">A mini semantic article</h3>
+
+            <div class="article-section" id="s-intro">
+              <h4>Introduction</h4>
+              <p>This article is intentionally small. The point is the structure, not the content. Follow the links in the table of contents to jump between sections, then use the browser back button or Shift+Tab to return.</p>
+              <a href="#top" class="back-top">↑ Back to top</a>
+            </div>
+
+            <div class="article-section" id="s-headings">
+              <h4>Headings and structure</h4>
+              <p>Headings create a document outline. Screen reader users often navigate by jumping between headings — so the order must make logical sense, not just visual sense. Don't use an <code>&lt;h3&gt;</code> because it looks the right size; use it because it's the third level of your hierarchy.</p>
+              <ul>
+                <li>Use <code>&lt;section&gt;</code> with a heading inside for thematic grouping.</li>
+                <li>Use <code>&lt;aside&gt;</code> for content that supports but isn't part of the main flow.</li>
+                <li>Style headings with CSS, never skip levels for appearance.</li>
+              </ul>
+              <a href="#top" class="back-top">↑ Back to top</a>
+            </div>
+
+            <div class="article-section" id="s-figure">
+              <h4>Figure with alt text</h4>
+              <figure>
+                <img
+                  src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='640' height='280'><rect width='100%' height='100%' fill='%23eff6ff' rx='12'/><rect x='20' y='20' width='600' height='50' rx='8' fill='%23bfdbfe'/><text x='320' y='51' text-anchor='middle' font-family='Arial' font-size='14' fill='%231d4ed8'>header / nav</text><rect x='20' y='90' width='130' height='160' rx='8' fill='%23dbeafe'/><text x='85' y='175' text-anchor='middle' font-family='Arial' font-size='13' fill='%231e40af'>aside</text><rect x='170' y='90' width='450' height='160' rx='8' fill='%23e0f2fe'/><text x='395' y='175' text-anchor='middle' font-family='Arial' font-size='13' fill='%230369a1'>main content</text></svg>"
+                  alt="Block diagram: a header bar spans the full width at top; below it, a narrow aside sits on the left and the main content area fills the right."
+                  width="640" height="280"
+                  style="width:100%; border-radius: var(--radius-sm);" />
+                <figcaption class="help mt-1">A typical two-column page layout. The <code>alt</code> text describes the layout so someone who can't see the image still gets the information.</figcaption>
+              </figure>
+              <a href="#top" class="back-top" style="margin-top:.75rem; display:inline-block;">↑ Back to top</a>
+            </div>
+
+            <div class="article-section" id="s-form">
+              <h4>Accessible form</h4>
+              <form action="#" method="get" aria-describedby="form-desc" novalidate>
+                <p id="form-desc" class="help" style="margin-bottom:.75rem;">Demo only — submitting shows a query string in the URL. 
+                  Note the fieldset grouping the radio buttons.</p>
+
+                <div style="margin-bottom:.75rem;">
+                  <label for="f-name">Name</label>
+                  <input id="f-name" name="name" type="text" autocomplete="name" required />
+                </div>
+
+                <div style="margin-bottom:.75rem;">
+                  <label for="f-email">Email</label>
+                  <input id="f-email" name="email" type="email" autocomplete="email" required />
+                </div>
+
+                <fieldset style="margin-bottom:.75rem;">
+                  <legend>Preferred contact method</legend>
+                  <div style="margin-top:.5rem;">
+                    <input id="pref-email" name="pref" type="radio" value="email" />
+                    <label for="pref-email" style="display:inline; font-weight:400;">Email</label>
+                  </div>
+                  <div>
+                    <input id="pref-phone" name="pref" type="radio" value="phone" />
+                    <label for="pref-phone" style="display:inline; font-weight:400;">Phone</label>
+                  </div>
+                </fieldset>
+
+                <div style="margin-bottom:.75rem; display:flex; gap:.5rem; align-items:flex-start;">
+                  <input id="f-agree" name="agree" type="checkbox" required style="width:auto; margin-top:.2rem;" />
+                  <label for="f-agree" style="font-weight:400; font-size:.9rem;">I understand this is a demo form and no data is submitted.</label>
+                </div>
+
+                <button type="submit">Submit preview</button>
+              </form>
+              <a href="#top" class="back-top" style="margin-top:.75rem; display:inline-block;">↑ Back to top</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Code snippet -->
+    <section aria-labelledby="code-h" class="section-gap">
+      <p class="section-label">Code snippet</p>
+      <h2 id="code-h">Minimal semantic page template</h2>
+      <p>Copy this to see a clean semantic structure in action — no CSS needed.</p>
+      <div class="snippet-wrap mt-2">
+        <div class="snippet-header">
+          <div class="snippet-dots"><span class="d-red"></span><span class="d-yellow"></span><span class="d-green"></span></div>
+          <span class="snippet-lang">html</span>
+          <button class="copy-btn" onclick="copySnippet(this)">Copy</button>
+        </div>
+        <div class="snippet-body">
+<pre><code><span class="tok-tag">&lt;!doctype html&gt;</span>
+<span class="tok-tag">&lt;html</span> <span class="tok-attr">lang</span>=<span class="tok-string">"en"</span><span class="tok-tag">&gt;</span>
+<span class="tok-tag">&lt;head&gt;</span>
+  <span class="tok-tag">&lt;meta</span> <span class="tok-attr">charset</span>=<span class="tok-string">"utf-8"</span><span class="tok-tag">&gt;</span>
+  <span class="tok-tag">&lt;title&gt;</span>Semantic demo<span class="tok-tag">&lt;/title&gt;</span>
+<span class="tok-tag">&lt;/head&gt;</span>
+<span class="tok-tag">&lt;body&gt;</span>
+  <span class="tok-tag">&lt;header&gt;&lt;nav&gt;&lt;a</span> <span class="tok-attr">href</span>=<span class="tok-string">"/"</span><span class="tok-tag">&gt;</span>Home<span class="tok-tag">&lt;/a&gt;&lt;/nav&gt;&lt;/header&gt;</span>
+  <span class="tok-tag">&lt;main&gt;</span>
+    <span class="tok-tag">&lt;h1&gt;</span>Page title<span class="tok-tag">&lt;/h1&gt;</span>
+    <span class="tok-tag">&lt;section</span> <span class="tok-attr">aria-labelledby</span>=<span class="tok-string">"s1"</span><span class="tok-tag">&gt;</span>
+      <span class="tok-tag">&lt;h2</span> <span class="tok-attr">id</span>=<span class="tok-string">"s1"</span><span class="tok-tag">&gt;</span>Section one<span class="tok-tag">&lt;/h2&gt;</span>
+      <span class="tok-tag">&lt;p&gt;</span>Content with meaning.<span class="tok-tag">&lt;/p&gt;</span>
+    <span class="tok-tag">&lt;/section&gt;</span>
+    <span class="tok-tag">&lt;form&gt;</span>
+      <span class="tok-tag">&lt;label</span> <span class="tok-attr">for</span>=<span class="tok-string">"name"</span><span class="tok-tag">&gt;</span>Name<span class="tok-tag">&lt;/label&gt;</span>
+      <span class="tok-tag">&lt;input</span> <span class="tok-attr">id</span>=<span class="tok-string">"name"</span> <span class="tok-attr">type</span>=<span class="tok-string">"text"</span> <span class="tok-attr">required</span><span class="tok-tag">&gt;</span>
+      <span class="tok-tag">&lt;button&gt;</span>Submit<span class="tok-tag">&lt;/button&gt;</span>
+    <span class="tok-tag">&lt;/form&gt;</span>
+  <span class="tok-tag">&lt;/main&gt;</span>
+  <span class="tok-tag">&lt;footer&gt;</span><span class="tok-tag">&lt;p&gt;</span>© 2025 My Site<span class="tok-tag">&lt;/p&gt;&lt;/footer&gt;</span>
+<span class="tok-tag">&lt;/body&gt;</span>
+<span class="tok-tag">&lt;/html&gt;</span></code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reflection -->
+    <section aria-labelledby="reflect-h" class="section-gap" style="margin-bottom: 3rem;">
+      <p class="section-label">My reflection</p>
+      <h2 id="reflect-h">What I took away</h2>
+      <div class="reflection">
+        <p>Working through this made me realise how often I'd reached for a <code>&lt;div&gt;</code> out of habit. Once you start asking "what is this content?" before writing the tag, the choices become clearer — and the page structure communicates itself to anyone reading the source.</p>
+        <div class="reflection-row">
+          <div class="reflection-item">
+            <p><strong>What worked</strong><br>
+            Zero JavaScript needed. The page is fully navigable by keyboard and screen reader through HTML alone.</p>
+          </div>
+          <div class="reflection-item">
+            <p><strong>Limitations</strong><br>
+            No dynamic validation feedback — errors only show after submission.</p>
+          </div>
+          <div class="reflection-item">
+            <p><strong>Next steps</strong><br>
+            Add inline error messages with <code>aria-describedby</code> and a multi-step form pattern.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer role="contentinfo">
+    <div class="container" style="padding: 1.25rem 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .5rem;">
+      <small>© <span id="year"></span> Manshi Gyawali · CET138 ePortfolio</small>
+      <small class="help">← <a href="fullstack.html">Full Stack</a> · <a href="css.html">Next: CSS →</a></small>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function copySnippet(btn) {
+      const code = btn.closest('.snippet-wrap').querySelector('code').innerText;
+      navigator.clipboard.writeText(code).then(() => {
+        btn.textContent = 'Copied!';
+        setTimeout(() => btn.textContent = 'Copy', 2000);
+      });
+    }
+  </script>
+</body>
+</html>

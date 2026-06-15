@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bootstrap — CET138 ePortfolio</title>
+  <meta name="description" content="Bootstrap demo: accessible image gallery with keyboard-friendly modal." />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <style>
+    /* Blend Bootstrap into the light blue theme */
+    .gallery-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-light) !important;
+      border-radius: var(--radius) !important;
+      box-shadow: var(--shadow-sm);
+      transition: transform .2s, box-shadow .2s;
+      overflow: hidden;
+    }
+    .gallery-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+    @media (prefers-reduced-motion: reduce) { .gallery-card { transition: none; } }
+
+    .gallery-thumb {
+      display: block; width: 100%; height: 200px;
+      object-fit: cover;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .gallery-btn {
+      background: none; border: none; padding: 0;
+      display: block; width: 100%; cursor: pointer;
+    }
+    .gallery-btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+    .card-body-inner { padding: 1.1rem 1.25rem 1.25rem; }
+    .card-body-inner h3 { font-size: 1rem; margin-bottom: .3rem; }
+    .card-body-inner p { font-size: .875rem; color: var(--muted); margin: 0; }
+
+    /* Modal overrides */
+    .modal-content {
+      border: 1.5px solid var(--border-light) !important;
+      border-radius: var(--radius-lg) !important;
+      box-shadow: 0 24px 60px rgba(15,23,42,.15) !important;
+    }
+    .modal-header {
+      border-bottom: 1px solid var(--border-light) !important;
+      padding: 1.25rem 1.5rem !important;
+    }
+    .modal-title { font-weight: 700 !important; color: var(--navy) !important; }
+    .modal-body { padding: 1.5rem !important; }
+    #modalCaption { color: var(--muted); font-size: .875rem; margin-top: .75rem; margin-bottom: 0; }
+    #modalImg { border-radius: var(--radius-sm); }
+
+    /* Bootstrap utility overrides */
+    .btn-close { opacity: .5 !important; }
+    .btn-close:hover { opacity: 1 !important; }
+
+    .class-ref {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: .75rem;
+    }
+    .class-item {
+      background: var(--bg);
+      border: 1.5px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: .85rem 1rem;
+    }
+    .class-item code { display: block; margin-bottom: .3rem; }
+    .class-item p { font-size: .82rem; color: var(--muted); margin: 0; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <nav aria-label="Primary">
+        <a class="brand" href="../index.html">
+          <span>Manshi Gyawali</span>
+        </a>
+        <ul role="list">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="fullstack.html">Full Stack</a></li>
+          <li><a href="html.html">HTML</a></li>
+          <li><a href="css.html">CSS</a></li>
+          <li><a href="bootstrap.html" aria-current="page">Bootstrap</a></li>
+          <li><a href="js.html">JavaScript</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+
+    <!-- Hero -->
+    <section class="hero">
+      <p class="section-label">Topic 4 of 5</p>
+      <h1><span class="underline">Bootstrap</span> — a framework does the boring parts for you</h1>
+      <p>Bootstrap is a CSS and JavaScript toolkit that gives you a responsive grid, pre-built components, and utility classes out of the box. You trade some control for speed. This page uses Bootstrap's grid and modal to build a gallery — and compares what Bootstrap gives you versus what you'd write yourself.</p>
+    </section>
+
+    <!-- Concept -->
+    <section aria-labelledby="concept-h" class="section-gap">
+      <p class="section-label">The concept</p>
+      <h2 id="concept-h">What Bootstrap gives you</h2>
+
+      <div class="grid cols-3 mt-2">
+        <div class="panel">
+          <h3>The grid</h3>
+          <p>Bootstrap's 12-column grid uses classes like <code>col-sm-6</code> and <code>col-lg-4</code> to describe how wide a column should be at each breakpoint. It's verbose but predictable.</p>
+        </div>
+        <div class="panel">
+          <h3>Components</h3>
+          <p>The modal is the best example: focus trapping, ARIA labels, <kbd>Esc</kbd> to close, and backdrop click to dismiss — all wired up and tested, for free.</p>
+        </div>
+        <div class="panel">
+          <h3>Utilities</h3>
+          <p>Classes like <code>mt-3</code>, <code>d-flex</code>, and <code>text-center</code> let you style elements directly in the HTML without writing CSS. Faster to prototype, harder to maintain at scale.</p>
+        </div>
+      </div>
+
+      <div class="notice mt-2" role="note">
+        <strong>This page loads Bootstrap from a CDN</strong> — you'll need an internet connection. The rest of the portfolio uses no external dependencies.
+      </div>
+    </section>
+
+     <nav class="navbar navbar-dark bg-blue px-3">
+       <a class="navbar-brand">Site</a>
+
+      <form class="d-flex">
+     <input class="form-control me-2" type="search" placeholder="Search">
+     <button class="btn btn-outline-light">Go</button>
+     </form>
+     </nav>
+    <!-- Demo -->
+    <section aria-labelledby="demo-h" class="section-gap">
+      <p class="section-label">Live demo</p>
+      <h2 id="demo-h">Gallery with accessible modal</h2>
+      <p class="help">Click any card to open it in a modal. You can also activate with keyboard. Press <kbd>Esc</kbd> or click the backdrop to close. Focus is trapped inside the modal while it's open.</p>
+
+      <div class="demo-box mt-2">
+        <span class="demo-label" aria-hidden="true">🧩 Live Demo</span>
+
+        <div class="row g-3" role="list" aria-label="Image gallery">
+
+          <!-- Card 1 -->
+          <div class="col-12 col-sm-6 col-lg-4" role="listitem">
+            <div class="gallery-card h-100">
+              <button class="gallery-btn" type="button"
+                      data-bs-toggle="modal" data-bs-target="#galleryModal"
+                      data-bs-title="Blueprint layout"
+                      data-bs-caption="Block diagram showing header at top, aside on the left, and main content on the right."
+                      data-bs-img="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='700'><rect width='100%'
+                 height='100%' fill='%23eff6ff'/><rect x='40' y='40' width='1120'
+                 height='100' rx='14' fill='%23bfdbfe'/><text x='600' y='98' text-anchor='middle' font-family='Arial' font-size='22'
+                fill='%231d4ed8'>header / nav</text><rect x='40' y='170' width='260' height='490' rx='14' fill='%23dbeafe'/><text x='170' y='420' 
+                text-anchor='middle' font-family='Arial' font-size='18' fill='%231e40af'>aside</text><rect x='320' y='170' width='840' 
+                height='490' rx='14' fill='%23e0f2fe'/><text x='740' y='420' text-anchor='middle' font-family='Arial' font-size='18' fill='%230369a1'>
+                main content</text></svg>"
+                      aria-label="Open Blueprint layout in modal">
+                <img class="gallery-thumb"
+                     src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='640' height='400'><rect width='100%' height='100%' fill='%23eff6ff'/><rect x='20' y='20' width='600' height='70' rx='10' fill='%23bfdbfe'/><text x='320' y='60' text-anchor='middle' font-family='Arial' font-size='16' fill='%231d4ed8'>header</text><rect x='20' y='110' width='140' height='265' rx='10' fill='%23dbeafe'/><text x='90' y='248' text-anchor='middle' font-family='Arial' font-size='14' fill='%231e40af'>aside</text><rect x='175' y='110' width='445' height='265' rx='10' fill='%23e0f2fe'/><text x='397' y='248' text-anchor='middle' font-family='Arial' font-size='14' fill='%230369a1'>main</text></svg>"
+                     alt="Thumbnail: blue block diagram of a page layout with header, sidebar, and main content." />
+              </button>
+              <div class="card-body-inner">
+                <h3>Blueprint layout</h3>
+                <p>A typical page structure diagram. Click to see it enlarged.</p>
+              </div>
+            </div>
+          </div>
+          
+
+          <!-- Card 2 -->
+          <div class="col-12 col-sm-6 col-lg-4" role="listitem">
+            <div class="gallery-card h-100">
+              <button class="gallery-btn" type="button"
+                      data-bs-toggle="modal" data-bs-target="#galleryModal"
+                      data-bs-title="Upward trend"
+                      data-bs-caption="A diagonal line rising from bottom-left to top-right, representing growth or increasing values over time."
+                      data-bs-img="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='700'><rect width='100%' height='100%' fill='%23f0f9ff'/><path d='M100,640 L1100,100' stroke='%232563eb' stroke-width='20' stroke-linecap='round'/></svg>"
+                      aria-label="Open Upward trend in modal">
+                <img class="gallery-thumb"
+                     src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='640' height='400'><rect width='100%' height='100%' fill='%23f0f9ff'/><path d='M60,370 L580,60' stroke='%232563eb' stroke-width='14' stroke-linecap='round'/></svg>"
+                     alt="Thumbnail: blue diagonal line rising from bottom-left to top-right." />
+              </button>
+              <div class="card-body-inner">
+                <h3>Upward trend</h3>
+                <p>A placeholder chart line. Click to view in the modal.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="col-12 col-sm-6 col-lg-4" role="listitem">
+            <div class="gallery-card h-100">
+              <button class="gallery-btn" type="button"
+                      data-bs-toggle="modal" data-bs-target="#galleryModal"
+                      data-bs-title="Focus ring"
+                      data-bs-caption="Concentric circles illustrating a keyboard focus indicator around an interactive element."
+                      data-bs-img="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='700'><rect width='100%' height='100%' fill='%23eff6ff'/><circle cx='600' cy='350' r='260' fill='%23dbeafe'/><circle cx='600' cy='350' r='160' fill='%23bfdbfe'/><circle cx='600' cy='350' r='70' fill='%232563eb'/></svg>"
+                      aria-label="Open Focus ring in modal">
+                <img class="gallery-thumb"
+                     src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='640' height='400'><rect width='100%' height='100%' fill='%23eff6ff'/><circle cx='320' cy='200' r='170' fill='%23dbeafe'/><circle cx='320' cy='200' r='100' fill='%23bfdbfe'/><circle cx='320' cy='200' r='45' fill='%232563eb'/></svg>"
+                     alt="Thumbnail: concentric blue circles representing a keyboard focus ring." />
+              </button>
+              <div class="card-body-inner">
+                <h3>Focus ring</h3>
+                <p>Accessibility indicator for keyboard users. Click to expand.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+        
+        <p class="help mt-2">Try opening a card with the keyboard: Tab to a card button, then press Space or Enter.</p>
+      </div>
+
+      <!-- Bootstrap modal -->
+      <div class="modal fade" id="galleryModal" tabindex="-1" aria-labelledby="galleryModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="galleryModalLabel">Image</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-center">
+              <img id="modalImg" src="" alt="" class="img-fluid" style="border-radius: var(--radius-sm); max-height: 70vh;" />
+              <p id="modalCaption"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bootstrap vs Custom -->
+    <section aria-labelledby="compare-h" class="section-gap">
+      <p class="section-label">Comparison</p>
+      <h2 id="compare-h">Bootstrap's grid vs writing your own</h2>
+      <div class="grid cols-2 mt-2">
+        <div class="snippet-wrap">
+          <div class="snippet-header">
+            <div class="snippet-dots"><span class="d-red"></span><span class="d-yellow"></span><span class="d-green"></span></div>
+            <span class="snippet-lang">Bootstrap HTML</span>
+          </div>
+          <div class="snippet-body">
+<pre><code><span class="tok-comment">&lt;!-- Bootstrap: classes in the HTML --&gt;</span>
+<span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span>=<span class="tok-string">"row g-3"</span><span class="tok-tag">&gt;</span>
+  <span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span>=<span class="tok-string">"col-12 col-sm-6 col-lg-4"</span><span class="tok-tag">&gt;</span>
+    <span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span>=<span class="tok-string">"card h-100"</span><span class="tok-tag">&gt;</span>
+      <span class="tok-comment">&lt;!-- card content --&gt;</span>
+    <span class="tok-tag">&lt;/div&gt;</span>
+  <span class="tok-tag">&lt;/div&gt;</span>
+<span class="tok-tag">&lt;/div&gt;</span></code></pre>
+          </div>
+        </div>
+        <div class="snippet-wrap">
+          <div class="snippet-header">
+            <div class="snippet-dots"><span class="d-red"></span><span class="d-yellow"></span><span class="d-green"></span></div>
+            <span class="snippet-lang">Custom CSS</span>
+          </div>
+          <div class="snippet-body">
+<pre><code><span class="tok-comment">/* Custom: logic lives in the CSS */</span>
+<span class="tok-fn">.grid</span> {
+  display: <span class="tok-keyword">grid</span>;
+  grid-template-columns: <span class="tok-num">1fr</span>;
+  gap: <span class="tok-num">1rem</span>;
+}
+<span class="tok-keyword">@media</span> (min-width: <span class="tok-num">560px</span>) {
+  <span class="tok-fn">.grid</span> { grid-template-columns: repeat(<span class="tok-num">3</span>, <span class="tok-num">1fr</span>); }
+}</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Accessibility -->
+    <section aria-labelledby="a11y-h" class="section-gap">
+      <p class="section-label">Accessibility</p>
+      <h2 id="a11y-h">What Bootstrap handled and what I added</h2>
+      <div class="panel">
+        <ul>
+          <li><strong>Bootstrap handled:</strong> focus trapping in the modal, <code>aria-hidden</code> toggling, <kbd>Esc</kbd> to close, and backdrop click dismiss.</li>
+          <li>Thumbnails are <code>&lt;button&gt;</code> elements — not bare images or <code>&lt;div&gt;</code>s — so they're keyboard-reachable and have an implicit role.</li>
+          <li>Each button has an <code>aria-label</code> naming the specific action, not just "open".</li>
+          <li>The modal is labeled by its visible title via <code>aria-labelledby</code>.</li>
+          <li>Gallery items use a <code>role="list"</code> wrapper so screen readers announce the count.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Reflection -->
+    <section aria-labelledby="reflect-h" class="section-gap" style="margin-bottom:3rem;">
+      <p class="section-label">My reflection</p>
+      <h2 id="reflect-h">What I took away</h2>
+      <div class="reflection">
+        <p>Bootstrap's modal saved me probably two hours of JavaScript I'd otherwise have written and debugged. Focus trapping especially — getting that right from scratch is non-trivial. At the same time, overriding Bootstrap's default styles took real effort because the specificity fights back. The trade-off is worth it for rapid prototyping, less so when the design is tightly custom.</p>
+        <div class="reflection-row">
+          <div class="reflection-item">
+            <p><strong>What worked</strong><br>
+            The modal's accessibility is solid out of the box — focus, ARIA, keyboard, all handled.</p>
+          </div>
+          <div class="reflection-item">
+            <p><strong>Limitations</strong><br>
+            CDN dependency; default Bootstrap styles fight custom CSS at high specificity.</p>
+          </div>
+          <div class="reflection-item">
+            <p><strong>Next steps</strong><br>
+            Pre-load modal images on hover; add a lightbox carousel; provide a no-JS fallback.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer role="contentinfo">
+    <div class="container" style="padding: 1.25rem 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .5rem;">
+      <small>© <span id="year"></span> Manshi Gyawali · CET138 ePortfolio</small>
+      <small class="help">← <a href="css.html">CSS</a> · <a href="js.html">Next: JavaScript →</a></small>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+          crossorigin="anonymous"></script>
+  <script>
+    const modal = document.getElementById('galleryModal');
+    modal.addEventListener('show.bs.modal', event => {
+      const btn = event.relatedTarget;
+      const title   = btn.getAttribute('data-bs-title') || 'Image';
+      const imgSrc  = btn.getAttribute('data-bs-img');
+      const caption = btn.getAttribute('data-bs-caption') || '';
+
+      document.getElementById('galleryModalLabel').textContent = title;
+      const img = document.getElementById('modalImg');
+      img.src = imgSrc;
+      img.alt = caption || title;
+      document.getElementById('modalCaption').textContent = caption;
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

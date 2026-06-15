@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Full Stack — CET138 ePortfolio</title>
+  <meta name="description" content="Full stack concepts with a live request–response visualiser demo." />
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    .method-badge {
+      display: inline-block;
+      font-family: var(--mono); font-size: .78rem; font-weight: 600;
+      padding: .2rem .55rem; border-radius: 5px;
+    }
+    .get  { background: #dcfce7; color: #15803d; }
+    .post { background: #fff7ed; color: #c2410c; }
+
+    .flow-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1rem;
+      align-items: center;
+    }
+    .flow-step {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-light);
+      border-radius: var(--radius);
+      padding: 1rem;
+      text-align: center;
+    }
+    .flow-step .icon { font-size: 1.75rem; display: block; margin-bottom: .35rem; }
+    .flow-step h4 { font-size: .9rem; margin: 0 0 .2rem; }
+    .flow-step p { font-size: .8rem; color: var(--muted); margin: 0; }
+    .flow-arrow {
+      text-align: center; color: var(--brand);
+      font-size: 1.5rem; font-weight: 700;
+    }
+
+    .endpoint-table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+    .endpoint-table th {
+      text-align: left; font-size: .78rem; font-weight: 600; text-transform: uppercase;
+      letter-spacing: .06em; color: var(--muted); padding: .5rem .75rem;
+      border-bottom: 2px solid var(--border-light);
+    }
+    .endpoint-table td { padding: .6rem .75rem; border-bottom: 1px solid var(--border-light); }
+    .endpoint-table tr:last-child td { border-bottom: none; }
+
+    .rr-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    @media (max-width: 640px) { .rr-grid { grid-template-columns: 1fr; } }
+
+    .pane-label {
+      font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .07em;
+      color: var(--muted); margin-bottom: .5rem;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <nav aria-label="Primary">
+        <a class="brand" href="../index.html">
+          <span>Manshi Gyawali</span>
+        </a>
+        <ul role="list">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="fullstack.html" aria-current="page">Full Stack</a></li>
+          <li><a href="html.html">HTML</a></li>
+          <li><a href="css.html">CSS</a></li>
+          <li><a href="bootstrap.html">Bootstrap</a></li>
+          <li><a href="js.html">JavaScript</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+
+    <!-- Hero -->
+    <section class="hero">
+      <p class="section-label">Topic 1 of 5</p>
+      <h1><span class="underline">Full Stack</span> — the whole picture, end to end</h1>
+      <p>A full-stack developer understands both sides of the conversation: the browser that asks questions and the server that answers them. This page explains how that conversation works and gives you a tool to watch it happen in real time.</p>
+    </section>
+
+    <!-- Concept -->
+    <section aria-labelledby="concept-h" class="section-gap">
+      <p class="section-label">The concept</p>
+      <h2 id="concept-h">What "full stack" actually means</h2>
+
+      <div class="grid cols-2 mt-2">
+        <div class="panel">
+          <h3>Front end — what you see</h3>
+          <p>HTML builds the structure, CSS makes it look right, and JavaScript adds interactivity. The front end runs in your browser — no server needed for the rendering step.</p>
+          <p>The front end's job is to present information clearly and let users interact with it without confusion.</p>
+        </div>
+        <div class="panel">
+          <h3>Back end — what does the work</h3>
+          <p>The server receives requests, applies business logic (check the user's permission, query the database, format the data), and sends back a response — usually JSON.</p>
+          <p>The back end never sees the page directly. It only sees the request and decides what to return.</p>
+        </div>
+      </div>
+
+      <div class="panel mt-2">
+        <h3>The request–response cycle</h3>
+        <p class="help mb-1">Every interaction follows the same pattern. The browser sends a request; the server sends a response. That's it.</p>
+        <div class="flow-grid">
+          <div class="flow-step">
+            <img src="../resources/image/image.png" alt="Three steps of request-response cycle" class="icon" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Demo -->
+    <section aria-labelledby="demo-h" class="section-gap">
+      <p class="section-label">Live demo</p>
+      <h2 id="demo-h">Request–response visualiser</h2>
+      <p class="help">Pick a method and an endpoint, hit Send, and watch what a real API exchange looks like — method, headers, status code, and JSON body. The server is simulated in JavaScript so everything works offline.</p>
+
+      <div class="demo-box mt-2">
+        <span class="demo-label" aria-hidden="true">⚡ Live Demo</span>
+
+        <form id="rr-form" action="#" method="post" novalidate>
+          <div style="display:grid; grid-template-columns: repeat(auto-fit,minmax(180px,1fr)); gap:.9rem; margin-bottom:1rem;">
+
+            <div>
+              <label for="method">HTTP Method</label>
+              <select id="method" name="method">
+                <option value="GET">GET</option>
+                <option value="POST">POST</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="endpoint">Endpoint</label>
+              <input id="endpoint" name="endpoint" type="text" required
+                     placeholder="/api/hello" value="/api/hello" />
+            </div>
+
+            <div>
+              <label for="delay">Latency (ms)</label>
+              <input id="delay" name="delay" type="number" min="0" step="100" value="500" />
+            </div>
+          </div>
+
+          <div id="body-wrap" style="display:none; margin-bottom:1rem;">
+            <label for="req-body">Request body <span class="help">(JSON, for POST /api/echo)</span></label>
+            <textarea id="req-body" rows="4" placeholder='{"message": "hello"}'></textarea>
+          </div>
+
+          <div style="display:flex; gap:.75rem; align-items:center; flex-wrap:wrap;">
+            <button type="submit">Send request</button>
+            <button id="copy-res" type="button">Copy response</button>
+            <span id="status" role="status" aria-live="polite" class="live-status">Ready</span>
+          </div>
+        </form>
+
+        <div class="rr-grid mt-2">
+          <div>
+            <p class="pane-label">→ Request sent</p>
+            <div class="snippet-wrap">
+              <div class="snippet-header">
+                <div class="snippet-dots">
+                  <span class="d-red"></span><span class="d-yellow"></span><span class="d-green"></span>
+                </div>
+                <span class="snippet-lang">JSON</span>
+              </div>
+              <div class="snippet-body">
+                <pre><code id="req-code">{ }</code></pre>
+              </div>
+            </div>
+          </div>
+          <div>
+            <p class="pane-label" id="res-heading">← Response received</p>
+            <div class="snippet-wrap">
+              <div class="snippet-header">
+                <div class="snippet-dots">
+                  <span class="d-red"></span><span class="d-yellow"></span><span class="d-green"></span>
+                </div>
+                <span class="snippet-lang">JSON</span>
+              </div>
+              <div class="snippet-body">
+                <pre><code id="res-code">{ }</code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Endpoints reference -->
+        <details class="panel mt-2">
+          <summary><strong>Available mock endpoints</strong></summary>
+          <table class="endpoint-table mt-1">
+            <thead>
+              <tr>
+                <th>Method</th>
+                <th>Path</th>
+                <th>Returns</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="method-badge get">GET</span></td>
+                <td><code>/api/hello</code></td>
+                <td>A greeting message</td>
+              </tr>
+              <tr>
+                <td><span class="method-badge get">GET</span></td>
+                <td><code>/api/time</code></td>
+                <td>Current ISO timestamp</td>
+              </tr>
+              <tr>
+                <td><span class="method-badge get">GET</span></td>
+                <td><code>/api/users</code></td>
+                <td>Array of three user objects</td>
+              </tr>
+              <tr>
+                <td><span class="method-badge post">POST</span></td>
+                <td><code>/api/echo</code></td>
+                <td>Your JSON body echoed back with a timestamp</td>
+              </tr>
+              <tr>
+                <td>Any</td>
+                <td>Anything else</td>
+                <td>404 error object</td>
+              </tr>
+            </tbody>
+          </table>
+        </details>
+      </div>
+
+      <noscript>
+        <div class="notice mt-2">This demo needs JavaScript enabled. The explanations above remain fully accessible.</div>
+      </noscript>
+    </section>
+
+    <!-- Code snippet -->
+    <section aria-labelledby="code-h" class="section-gap">
+      <p class="section-label">Code snippet</p>
+      <h2 id="code-h">A minimal fetch in JavaScript</h2>
+      <p>This is the real-world equivalent of what the demo does — a browser calling an API endpoint and reading the JSON response.</p>
+
+      <div class="snippet-wrap mt-2">
+        <div class="snippet-header">
+          <div class="snippet-dots">
+            <span class="d-red"></span><span class="d-yellow"></span><span class="d-green"></span>
+          </div>
+          <span class="snippet-lang">javascript</span>
+          <button class="copy-btn" onclick="copySnippet(this)">Copy</button>
+        </div>
+        <div class="snippet-body">
+<pre><code><span class="tok-comment">// GET request — read data from an endpoint</span>
+<span class="tok-keyword">const</span> res = <span class="tok-keyword">await</span> fetch(<span class="tok-string">'/api/users'</span>);
+<span class="tok-keyword">const</span> data = <span class="tok-keyword">await</span> res.json();
+console.log(data); <span class="tok-comment">// → [{ id: 1, name: 'Asha', role: 'admin' }, …]</span>
+
+<span class="tok-comment">// POST request — send JSON to the server</span>
+<span class="tok-keyword">const</span> reply = <span class="tok-keyword">await</span> fetch(<span class="tok-string">'/api/echo'</span>, {
+  method: <span class="tok-string">'POST'</span>,
+  headers: { <span class="tok-string">'Content-Type'</span>: <span class="tok-string">'application/json'</span> },
+  body: JSON.stringify({ message: <span class="tok-string">'Hello API'</span> })
+});
+<span class="tok-keyword">const</span> echo = <span class="tok-keyword">await</span> reply.json();
+console.log(echo.received); <span class="tok-comment">// → { message: 'Hello API' }</span></code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Accessibility -->
+    <section aria-labelledby="a11y-h" class="section-gap">
+      <p class="section-label">Accessibility</p>
+      <h2 id="a11y-h">What I did and why</h2>
+      <div class="panel">
+        <ul>
+          <li>Every input has a <code>&lt;label&gt;</code> linked by matching <code>for</code> and <code>id</code> — not just a placeholder.</li>
+          <li>Status updates use <code>role="status"</code> with <code>aria-live="polite"</code>, so screen readers announce changes without stealing focus mid-task.</li>
+          <li>Related controls sit inside a <code>&lt;fieldset&gt;</code> so their context is clear to assistive tech.</li>
+          <li><kbd>Ctrl</kbd> + <kbd>Enter</kbd> submits the form for keyboard-only users who work quickly.</li>
+          <li>Animations are removed for users with <code>prefers-reduced-motion</code>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Reflection -->
+    <section aria-labelledby="reflect-h" class="section-gap" style="margin-bottom: 3rem;">
+      <p class="section-label">My reflection</p>
+      <h2 id="reflect-h">What I took away</h2>
+      <div class="reflection">
+        <p>Building this demo forced me to think about the request–response cycle from both sides at once. Writing a "fake server" in JavaScript actually helped me understand what a real server has to decide: which route matches, what status to return, and how to shape the JSON body so the front end can use it.</p>
+        <div class="reflection-row">
+          <div class="reflection-item">
+            <h4>What worked</h4>
+            <p>Runs entirely in the browser with no setup — reviewers can interact with it immediately.</p>
+          </div>
+          <div class="reflection-item">
+            <h4>Limitations</h4>
+            <p>No real database, no auth, no network errors — it's simulated, not live.</p>
+          </div>
+          <div class="reflection-item">
+            <h4>Next steps</h4>
+            <p>Swap the mock for a real Express server, add JSON schema validation, show network timing.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer role="contentinfo">
+    <div class="container" style="padding: 1.25rem 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .5rem;">
+      <small>© <span id="year"></span> Manshi Gyawali · CET138 ePortfolio</small>
+      <small class="help">← <a href="../index.html">Home</a> · <a href="html.html">Next: HTML →</a></small>
+    </div>
+  </footer>
+
+  <script>
+    const pp = v => JSON.stringify(v, null, 2);
+
+    const methodEl   = document.getElementById('method');
+    const bodyWrap   = document.getElementById('body-wrap');
+    const form       = document.getElementById('rr-form');
+    const endpointEl = document.getElementById('endpoint');
+    const delayEl    = document.getElementById('delay');
+    const bodyEl     = document.getElementById('req-body');
+    const statusEl   = document.getElementById('status');
+    const reqCode    = document.getElementById('req-code');
+    const resCode    = document.getElementById('res-code');
+    const resHeading = document.getElementById('res-heading');
+    const copyRes    = document.getElementById('copy-res');
+
+    methodEl.addEventListener('change', () => {
+      bodyWrap.style.display = methodEl.value === 'POST' ? 'block' : 'none';
+    });
+
+    form.addEventListener('keydown', e => {
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); form.requestSubmit(); }
+    });
+
+    function mockServer(method, path, body, latency) {
+      const p = path.trim().toLowerCase();
+      return new Promise(resolve => setTimeout(() => {
+        let r = { status: 200, headers: { 'content-type': 'application/json' }, body: {} };
+        if      (method === 'GET'  && p === '/api/hello') r.body = { message: 'Hello from the mock server 👋' };
+        else if (method === 'GET'  && p === '/api/time')  r.body = { now: new Date().toISOString() };
+        else if (method === 'GET'  && p === '/api/users') r.body = [
+          { id: 1, name: 'Asha', role: 'admin' },
+          { id: 2, name: 'Ravi', role: 'editor' },
+          { id: 3, name: 'Maya', role: 'viewer' }
+        ];
+        else if (method === 'POST' && p === '/api/echo') r.body = { received: body, receivedAt: new Date().toISOString() };
+        else { r.status = 404; r.body = { error: 'Not Found', path }; }
+        resolve(r);
+      }, Math.max(0, Number(latency) || 0)));
+    }
+
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      const method  = methodEl.value;
+      const path    = endpointEl.value.trim() || '/api/hello';
+      const latency = delayEl.value;
+      let parsedBody = null;
+
+      if (method === 'POST' && bodyEl.value.trim()) {
+        try { parsedBody = JSON.parse(bodyEl.value); }
+        catch { statusEl.textContent = 'Body is not valid JSON'; resCode.textContent = pp({ error: 'Invalid JSON in request body' }); return; }
+      }
+
+      reqCode.textContent = pp({ method, url: path, headers: { 'content-type': method === 'POST' ? 'application/json' : 'none' }, body: parsedBody });
+      statusEl.textContent = 'Sending…';
+
+      const res = await mockServer(method, path, parsedBody, latency);
+      resCode.textContent = pp(res);
+      statusEl.textContent = `Done — HTTP ${res.status}`;
+      resHeading.setAttribute('tabindex', '-1');
+      resHeading.focus({ preventScroll: false });
+      setTimeout(() => resHeading.removeAttribute('tabindex'), 200);
+    });
+
+    copyRes.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(resCode.textContent || ''); statusEl.textContent = 'Copied!'; }
+      catch { statusEl.textContent = 'Select and copy manually.'; }
+    });
+
+    function copySnippet(btn) {
+      const code = btn.closest('.snippet-wrap').querySelector('code').innerText;
+      navigator.clipboard.writeText(code).then(() => { btn.textContent = 'Copied!'; setTimeout(() => btn.textContent = 'Copy', 2000); });
+    }
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>JavaScript — CET138 ePortfolio</title>
+  <meta name="description" content="JavaScript demo: live search filter with ARIA live announcements and keyboard navigation." />
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    .search-row {
+      display: flex; gap: .75rem; align-items: flex-end; flex-wrap: wrap;
+    }
+    .search-row > div:first-child { flex: 1 1 260px; }
+
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: .85rem;
+      margin-top: 1rem;
+    }
+
+    .result-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-light);
+      border-radius: var(--radius);
+      padding: 1rem 1.15rem;
+      cursor: default;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    .result-card:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+      border-color: var(--brand);
+    }
+    .result-card:hover { border-color: #bfdbfe; box-shadow: var(--shadow); }
+
+    .result-card h3 { font-size: .95rem; margin-bottom: .3rem; }
+    .result-card p  { font-size: .875rem; color: var(--muted); margin: 0; }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 2.5rem;
+      color: var(--muted);
+    }
+    .empty-state strong { display: block; margin-bottom: .35rem; font-size: 1rem; color: var(--navy); }
+
+    mark {
+      background: rgba(6,182,212,.2);
+      color: var(--text);
+      padding: 0 .1rem;
+      border-radius: 3px;
+      border-bottom: 2px solid rgba(6,182,212,.5);
+    }
+
+    .count-badge {
+      display: inline-flex; align-items: center;
+      font-size: .8rem; font-weight: 600; font-family: var(--mono);
+      background: var(--brand-light); color: var(--brand-dark);
+      border: 1px solid #bfdbfe;
+      padding: .2rem .6rem; border-radius: 100px;
+      min-width: 2.5rem; justify-content: center;
+    }
+
+    .concept-list { list-style: none; padding: 0; }
+    .concept-list li {
+      display: flex; gap: .75rem;
+      padding: .75rem 0;
+      border-bottom: 1px solid var(--border-light);
+      font-size: .95rem;
+    }
+    .concept-list li:last-child { border-bottom: none; }
+    .concept-num {
+      font-family: var(--mono); font-size: .8rem; font-weight: 700;
+      color: var(--brand); min-width: 1.5rem;
+      flex-shrink: 0; padding-top: .1rem;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <nav aria-label="Primary">
+        <a class="brand" href="../index.html"></a>
+          <span>Manshi Gyawali</span>
+        </a>
+        <ul role="list">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="fullstack.html">Full Stack</a></li>
+          <li><a href="html.html">HTML</a></li>
+          <li><a href="css.html">CSS</a></li>
+          <li><a href="bootstrap.html">Bootstrap</a></li>
+          <li><a href="js.html" aria-current="page">JavaScript</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+
+    <!-- Hero -->
+    <section class="hero">
+      <p class="section-label">Topic 5 of 5</p>
+      <h1><span class="underline">JavaScript</span> — adding behaviour without breaking what's there</h1>
+      <p>Good JavaScript doesn't replace HTML — it enhances it. This page shows a live search filter: the list exists and is readable without any script. JavaScript layers on instant filtering, result counts announced to screen readers, and keyboard shortcuts that make navigating the results faster.</p>
+    </section>
+
+    <!-- Concept -->
+    <section aria-labelledby="concept-h" class="section-gap">
+      <p class="section-label">The concept</p>
+      <h2 id="concept-h">Three principles in action</h2>
+      <div class="panel">
+        <ol class="concept-list">
+          <li>
+            <span class="concept-num">01</span>
+            <div>
+              <strong>Progressive enhancement</strong> — start with HTML that works on its own, then use JavaScript to improve the experience. If the script fails to load, the content is still accessible.
+            </div>
+          </li>
+          <li>
+            <span class="concept-num">02</span>
+            <div>
+              <strong>ARIA live regions</strong> — <code>role="status"</code> with <code>aria-live="polite"</code> lets the browser announce dynamic changes (like "8 results") to screen reader users without interrupting whatever they're doing or moving focus.
+            </div>
+          </li>
+          <li>
+            <span class="concept-num">03</span>
+            <div>
+              <strong>Keyboard support</strong> — users who navigate by keyboard should be able to move through results with arrow keys, not just Tab. <kbd>Esc</kbd> clearing the search is a small touch that makes a real difference.
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Demo -->
+    <section aria-labelledby="demo-h" class="section-gap">
+      <p class="section-label">Live demo</p>
+      <h2 id="demo-h">Live search filter</h2>
+      <p class="help">Type in the box to filter. Use <kbd>↓</kbd> / <kbd>↑</kbd> arrow keys to move between results, <kbd>Esc</kbd> to clear and return to the search box.</p>
+
+      <div class="demo-box mt-2">
+        <span class="demo-label" aria-hidden="true">🔍 Live Demo</span>
+
+        <form role="search" action="#" novalidate aria-describedby="search-desc" style="margin-bottom:.25rem;">
+          <div class="search-row">
+            <div>
+              <label for="q">Search topics</label>
+              <input id="q" name="q" type="search" autocomplete="off"
+                     placeholder="Try: grid, forms, fetch, ARIA…" />
+            </div>
+            <button id="btn-clear" type="button">Clear</button>
+            <div style="display:flex; align-items:center; gap:.5rem;">
+              <span id="result-count" class="count-badge" aria-hidden="true">10</span>
+              <span id="live-region" role="status" aria-live="polite" class="help">Showing all 10 topics.</span>
+            </div>
+          </div>
+          <p id="search-desc" class="help mt-1">
+            Keyboard: <kbd>↓</kbd>/<kbd>↑</kbd> to move between results · <kbd>Esc</kbd> to clear
+          </p>
+        </form>
+
+        <div id="results" class="results-grid" aria-label="Search results" aria-live="off">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <noscript>
+        <div class="notice mt-2">This demo needs JavaScript. The explanations and code snippets on this page remain fully accessible.</div>
+      </noscript>
+    </section>
+
+    <!-- Code snippet -->
+    <section aria-labelledby="code-h" class="section-gap">
+      <p class="section-label">Code snippet</p>
+      <h2 id="code-h">A basic filter in 12 lines</h2>
+      <p>This is the minimal, dependency-free version of the same pattern — input event, lowercase comparison, show/hide.</p>
+
+      <div class="snippet-wrap mt-2">
+        <div class="snippet-header">
+          <div class="snippet-dots"><span class="d-red"></span><span class="d-yellow"></span><span class="d-green"></span></div>
+          <span class="snippet-lang">javascript</span>
+          <button class="copy-btn" onclick="copySnippet(this)">Copy</button>
+        </div>
+        <div class="snippet-body">
+<pre><code><span class="tok-comment">// The whole filter in one function</span>
+<span class="tok-keyword">const</span> input = document.querySelector(<span class="tok-string">'#q'</span>);
+<span class="tok-keyword">const</span> items = [...document.querySelectorAll(<span class="tok-string">'.item'</span>)];
+<span class="tok-keyword">const</span> live  = document.querySelector(<span class="tok-string">'[role="status"]'</span>);
+
+input.addEventListener(<span class="tok-string">'input'</span>, () => {
+  <span class="tok-keyword">const</span> query = input.value.toLowerCase().trim();
+  <span class="tok-keyword">const</span> visible = items.filter(el => {
+    <span class="tok-keyword">const</span> match = el.textContent.toLowerCase().includes(query);
+    el.hidden = !match;
+    <span class="tok-keyword">return</span> match;
+  });
+  live.textContent = <span class="tok-fn">`${visible.length} result${visible.length !== 1 ? 's' : ''}.`</span>;
+});</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Accessibility -->
+    <section aria-labelledby="a11y-h" class="section-gap">
+      <p class="section-label">Accessibility</p>
+      <h2 id="a11y-h">What I did and why</h2>
+      <div class="panel">
+        <ul>
+          <li>The search input has a visible <code>&lt;label&gt;</code> and a hint text linked via <code>aria-describedby</code>.</li>
+          <li><code>role="status"</code> + <code>aria-live="polite"</code> announces the result count after each keystroke — politely, so it doesn't interrupt mid-sentence.</li>
+          <li>Each result card has <code>tabindex="0"</code> so it can receive focus; arrow keys move between cards without trapping.</li>
+          <li>Match highlighting uses <code>&lt;mark&gt;</code> semantically — it has meaning, not just a yellow background.</li>
+          <li><kbd>Esc</kbd> clears the query and returns focus to the input, which is the expected browser behavior.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Reflection -->
+    <section aria-labelledby="reflect-h" class="section-gap" style="margin-bottom:3rem;">
+      <p class="section-label">My reflection</p>
+      <h2 id="reflect-h">What I took away</h2>
+      <div class="reflection">
+        <p>The ARIA live region surprised me — it takes one attribute to announce changes to screen readers, but getting the timing right matters. I learned that updating the live region too eagerly (on every keydown) can flood a screen reader with partial words. A short debounce makes the experience far less noisy.</p>
+        <div class="reflection-row">
+          <div class="reflection-item">
+            <p><strong>What worked</strong><br>
+            Instant filtering with no libraries, and keyboard navigation that feels natural.</p>
+          </div>
+          <div class="reflection-item">
+            <p><strong>Limitations</strong><br>
+            Simple substring match — no ranking, no typo tolerance, small dataset.</p>
+          </div>
+          <div class="reflection-item">
+            <p><strong>Next steps</strong><br>
+            Add fuzzy matching, async data loading, and a "no results" suggestion system.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer role="contentinfo">
+    <div class="container" style="padding: 1.25rem 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .5rem;">
+      <small>© <span id="year"></span> Manshi Gyawali · CET138 ePortfolio</small>
+      <small class="help">← <a href="bootstrap.html">Bootstrap</a> · <a href="../index.html">Back to home</a></small>
+    </div>
+  </footer>
+
+  <script>
+    const DATA = [
+      { title: 'Semantic HTML',           desc: 'Using the right element for the right job — header, nav, main, section, aside.' },
+      { title: 'Accessible Forms',        desc: 'Labels, fieldsets, required indicators, and error messages done properly.' },
+      { title: 'CSS Grid',                desc: 'Responsive column layouts that adapt from 1 column to 3 without JavaScript.' },
+      { title: 'CSS Variables',           desc: 'Design tokens for color, spacing, and radius — one change, global effect.' },
+      { title: 'Bootstrap Components',    desc: 'Modals, grids, and utilities from a CDN-hosted framework.' },
+      { title: 'Fetch API',               desc: 'The request–response cycle: sending HTTP requests and reading JSON responses.' },
+      { title: 'ARIA Live Regions',       desc: 'role="status" and aria-live="polite" for announcing dynamic changes.' },
+      { title: 'Reduced Motion',          desc: 'Respecting prefers-reduced-motion to disable animations for users who need it.' },
+      { title: 'Keyboard Navigation',     desc: 'Arrow keys, Esc to clear, and visible focus outlines throughout.' },
+      { title: 'Progressive Enhancement', desc: 'Start with working HTML, then layer JavaScript on top as an improvement.' }
+    ];
+
+    const elInput   = document.getElementById('q');
+    const elResults = document.getElementById('results');
+    const elLive    = document.getElementById('live-region');
+    const elCount   = document.getElementById('result-count');
+    const elClear   = document.getElementById('btn-clear');
+
+    function esc(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+
+    function highlight(text, query) {
+      if (!query) return text;
+      return text.replace(new RegExp(esc(query), 'ig'), m => `<mark>${m}</mark>`);
+    }
+
+    function render(list, query = '') {
+      if (!list.length) {
+        elResults.innerHTML = `<div class="empty-state"><strong>No matches</strong>Try a different word or clear the search.</div>`;
+        elLive.textContent = 'No results found.';
+        elCount.textContent = '0';
+        return;
+      }
+      elResults.innerHTML = list.map((item, i) => `
+        <article class="result-card" tabindex="0" data-idx="${i}">
+          <h3>${highlight(item.title, query)}</h3>
+          <p>${highlight(item.desc, query)}</p>
+        </article>
+      `).join('');
+      const n = list.length;
+      elLive.textContent = n === DATA.length ? `Showing all ${n} topics.` : `${n} result${n !== 1 ? 's' : ''} for "${query}".`;
+      elCount.textContent = String(n);
+    }
+
+    render(DATA);
+
+    let timer;
+    elInput.addEventListener('input', () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        const q = elInput.value.trim().toLowerCase();
+        const filtered = DATA.filter(d => (d.title + ' ' + d.desc).toLowerCase().includes(q));
+        render(filtered, elInput.value.trim());
+      }, 100);
+    });
+
+    elClear.addEventListener('click', () => {
+      elInput.value = '';
+      render(DATA);
+      elInput.focus();
+    });
+
+    document.addEventListener('keydown', e => {
+      const cards = [...document.querySelectorAll('.result-card')];
+      if (!cards.length) return;
+      const idx = cards.indexOf(document.activeElement);
+
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+        e.preventDefault();
+        (cards[Math.min(idx + 1, cards.length - 1)] || cards[0]).focus();
+      } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        if (idx === 0) { elInput.focus(); }
+        else { cards[Math.max(idx - 1, 0)].focus(); }
+      } else if (e.key === 'Escape') {
+        elInput.value = '';
+        render(DATA);
+        elInput.focus();
+      }
+    });
+
+    function copySnippet(btn) {
+      const code = btn.closest('.snippet-wrap').querySelector('code').innerText;
+      navigator.clipboard.writeText(code).then(() => {
+        btn.textContent = 'Copied!';
+        setTimeout(() => btn.textContent = 'Copy', 2000);
+      });
+    }
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

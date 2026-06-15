@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CSS — CET138 ePortfolio</title>
+  <meta name="description" content="CSS demo: responsive card grid, CSS variables, focus states, and reduced-motion." />
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    /* ── Demo card grid ── */
+    .demo-cards {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: 1fr;
+    }
+    @media (min-width: 560px)  { .demo-cards { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 900px)  { .demo-cards { grid-template-columns: repeat(3, 1fr); } }
+
+    .demo-card {
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      border: 1.5px solid var(--card-border, var(--border-light));
+      background: var(--card-bg, var(--bg-card));
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .demo-card:hover, .demo-card:focus-within {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(37,99,235,.12);
+    }
+    @media (prefers-reduced-motion: reduce) { .demo-card { transition: none; } }
+
+    .demo-card .thumb {
+      width: 100%; height: 130px;
+      border-radius: calc(var(--radius) - 4px);
+      object-fit: cover;
+      display: block;
+    }
+    .demo-card h3 { margin: .75rem 0 .3rem; font-size: 1rem; }
+    .demo-card a { color: var(--card-link, var(--brand)); text-decoration: none; font-weight: 600; }
+    .demo-card a:hover { text-decoration: underline; }
+    .demo-card a:focus-visible { outline: 3px solid var(--focus); border-radius: 4px; }
+
+    .tag-list { display: flex; gap: .4rem; flex-wrap: wrap; margin: .5rem 0 0; }
+    .tag {
+      font-size: .75rem; font-weight: 600;
+      padding: .15rem .5rem; border-radius: 100px;
+      background: var(--tag-bg, var(--brand-light));
+      color: var(--tag-txt, var(--brand-dark));
+      border: 1px solid var(--tag-border, #bfdbfe);
+    }
+
+    /* ── Warm theme override ── */
+    .warm-theme {
+      --card-bg:     #fff8f1;
+      --card-border: #fed7aa;
+      --card-link:   #c2410c;
+      --tag-bg:      #fff7ed;
+      --tag-txt:     #9a3412;
+      --tag-border:  #fed7aa;
+    }
+
+    /* ── Variable inspector ── */
+    .var-inspector {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: .75rem;
+    }
+    .var-row {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: .85rem 1rem;
+      display: flex; align-items: center; gap: .75rem;
+    }
+    .var-swatch {
+      width: 36px; height: 36px;
+      border-radius: 8px; flex-shrink: 0;
+      border: 1px solid var(--border);
+    }
+    .var-row code { font-size: .78rem; }
+    .var-row p { font-size: .78rem; color: var(--muted); margin: 0; }
+
+    /* ── Resize handle hint ── */
+    .resize-hint {
+      font-size: .82rem; color: var(--muted);
+      text-align: right; margin-bottom: .5rem;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <nav aria-label="Primary">
+        <a class="brand" href="../index.html">
+          <span>Manshi Gyawali</span>
+        </a>
+        <ul role="list">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="fullstack.html">Full Stack</a></li>
+          <li><a href="html.html">HTML</a></li>
+          <li><a href="css.html" aria-current="page">CSS</a></li>
+          <li><a href="bootstrap.html">Bootstrap</a></li>
+          <li><a href="js.html">JavaScript</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+
+    <!-- Hero -->
+    <section class="hero">
+      <p class="section-label">Topic 3 of 5</p>
+      <h1><span class="underline">CSS</span> — layout, variables, and respecting the user</h1>
+      <p>CSS does three things on this page: it controls layout with Grid (adapting from one column to three as the viewport widens), it manages color and spacing through custom properties so that changing one value ripples everywhere, and it respects the user's preference to skip animations.</p>
+    </section>
+
+    <!-- Concept -->
+    <section aria-labelledby="concept-h" class="section-gap">
+      <p style="color: rgb(7, 7, 11);"><strong>The concept</strong></p>
+      <h2 id="concept-h">Three ideas worth knowing well</h2>
+
+      <div class="grid cols-3 mt-2">
+        <div class="panel">
+          <h3>CSS Grid</h3>
+          <p>Grid lets you declare how many columns you want and how they behave. One rule can make a layout that's one column on mobile and three on desktop — no JS required.</p>
+        </div>
+        <div class="panel">
+          <h3>Custom Properties</h3>
+          <p>Variables like <code>--brand</code> or <code>--radius</code> are defined once and reused everywhere. Changing a single value updates the whole design instantly.</p>
+        </div>
+        <div class="panel">
+          <h3>Reduced Motion</h3>
+          <p>Some users have vestibular conditions that make animations uncomfortable. <code>prefers-reduced-motion</code> is a media query that lets you turn off non-essential movement for those users.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Variable inspector -->
+    <section aria-labelledby="vars-h" class="section-gap">
+      <p class="section-label">Design tokens</p>
+      <h2 id="vars-h">The custom properties powering this site</h2>
+      <p class="help">These variables are defined on <code>:root</code> and used throughout every page. Change one here and you'd change the whole design.</p>
+      <div class="var-inspector mt-2" aria-label="CSS custom properties used on this site">
+        <div class="var-row"><div class="var-swatch" style="background:#2563eb;"></div><div><code>--brand</code><p>#2563eb — primary blue</p></div></div>
+        <div class="var-row"><div class="var-swatch" style="background:#dbeafe;"></div><div><code>--brand-light</code><p>#dbeafe — tinted backgrounds</p></div></div>
+        <div class="var-row"><div class="var-swatch" style="background:#06b6d4;"></div><div><code>--accent</code><p>#06b6d4 — cyan highlights</p></div></div>
+        <div class="var-row"><div class="var-swatch" style="background:#0f172a;"></div><div><code>--navy</code><p>#0f172a — headings</p></div></div>
+        <div class="var-row"><div class="var-swatch" style="background:#f0f7ff;"></div><div><code>--bg</code><p>#f0f7ff — page background</p></div></div>
+        <div class="var-row"><div class="var-swatch" style="background:#ffffff; border:1px solid #e2e8f0;"></div><div><code>--bg-card</code><p>#ffffff — card surface</p></div></div>
+      </div>
+    </section>
+
+    <!-- Demo -->
+    <section aria-labelledby="demo-h" class="section-gap">
+      <p class="section-label">Live demo</p>
+      <h2 id="demo-h">Responsive card grid + theme switcher</h2>
+      <p class="help">Resize your browser window to watch the grid shift columns. Toggle the warm theme to see how variable overrides swap the entire color scheme without touching the HTML.</p>
+
+      <div class="demo-box mt-2">
+        <span class="demo-label" aria-hidden="true">🎨 Live Demo</span>
+
+        <div style="display:flex; gap:.75rem; align-items:center; flex-wrap:wrap; margin-bottom:1.25rem;">
+          <span style="font-size:.9rem; font-weight:600; color: var(--navy);">Theme:</span>
+          <div class="tabs" role="tablist" aria-label="Color theme">
+            <button class="tab-btn active" role="tab" aria-selected="true" data-theme="default">Default (Blue)</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-theme="warm">Warm (Orange)</button>
+          </div>
+          <span id="motion-note" class="live-status" aria-live="polite"></span>
+        </div>
+
+        <div id="card-container">
+          <div class="demo-cards" aria-label="Demo card grid">
+
+            <article class="demo-card">
+              <img class="thumb"
+                src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='640' height='260'><defs><linearGradient id='g1' x1='0' x2='1' y1='0' y2='1'><stop offset='0' stop-color='%23dbeafe'/><stop offset='1' stop-color='%23bfdbfe'/></linearGradient></defs><rect width='100%' height='100%' fill='url(%23g1)'/></svg>"
+                alt="A soft blue gradient representing CSS custom properties.">
+              <h3><a href="#vars-h">Design tokens</a></h3>
+              <p class="help">Variables declared once, reused everywhere.</p>
+              <div class="tag-list"><span class="tag">variables</span><span class="tag">:root</span></div>
+            </article>
+
+            <article class="demo-card">
+              <img class="thumb"
+                src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='640' height='260'><rect width='100%' height='100%' fill='%23eff6ff'/><rect x='0' y='0' width='213' height='260' fill='%23bfdbfe'/><rect x='213' y='0' width='214' height='260' fill='%23dbeafe'/><rect x='427' y='0' width='213' height='260' fill='%23bfdbfe'/></svg>"
+                alt="Three equal columns representing a three-column grid layout.">
+              <h3><a href="#code-h">Responsive Grid</a></h3>
+              <p class="help">One media query takes you from 1 to 3 columns.</p>
+              <div class="tag-list"><span class="tag">grid</span><span class="tag">responsive</span></div>
+            </article>
+
+            <article class="demo-card">
+              <img class="thumb"
+                src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='640' height='260'><rect width='100%' height='100%' fill='%23f0f9ff'/><circle cx='320' cy='130' r='80' fill='%23e0f2fe'/><circle cx='320' cy='130' r='50' fill='%23bae6fd'/></svg>"
+                alt="Concentric circles representing focus rings around a target.">
+              <h3><a href="#a11y-h">Focus & motion</a></h3>
+              <p class="help">Clear focus rings, gentle hover, motion off switch.</p>
+              <div class="tag-list"><span class="tag">a11y</span><span class="tag">motion</span></div>
+            </article>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Code snippet -->
+    <section aria-labelledby="code-h" class="section-gap">
+      <p class="section-label">Code snippet</p>
+      <h2 id="code-h">The grid in ~10 lines</h2>
+      <p>This is the complete CSS for a mobile-first grid that grows from 1 to 3 columns, with hover and motion-safe animation.</p>
+      <div class="snippet-wrap mt-2">
+        <div class="snippet-header">
+          <div class="snippet-dots"><span class="d-red"></span><span class="d-yellow"></span><span class="d-green"></span></div>
+          <span class="snippet-lang">css</span>
+          <button class="copy-btn" onclick="copySnippet(this)">Copy</button>
+        </div>
+        <div class="snippet-body">
+<pre><code><span class="tok-comment">/* Mobile-first responsive grid */</span>
+<span class="tok-fn">.grid</span> {
+  display: <span class="tok-keyword">grid</span>;
+  gap: <span class="tok-num">1rem</span>;
+  grid-template-columns: <span class="tok-num">1fr</span>; <span class="tok-comment">/* 1 column on mobile */</span>
+}
+
+<span class="tok-keyword">@media</span> (min-width: <span class="tok-num">560px</span>) {
+  <span class="tok-fn">.grid</span> { grid-template-columns: <span class="tok-keyword">repeat</span>(<span class="tok-num">2</span>, <span class="tok-num">1fr</span>); }
+}
+<span class="tok-keyword">@media</span> (min-width: <span class="tok-num">900px</span>) {
+  <span class="tok-fn">.grid</span> { grid-template-columns: <span class="tok-keyword">repeat</span>(<span class="tok-num">3</span>, <span class="tok-num">1fr</span>); }
+}
+
+<span class="tok-comment">/* Hover lift — respects reduced motion */</span>
+<span class="tok-fn">.card</span> { transition: transform <span class="tok-num">.2s</span> ease; }
+<span class="tok-fn">.card:hover</span> { transform: <span class="tok-keyword">translateY</span>(<span class="tok-num">-4px</span>); }
+
+<span class="tok-keyword">@media</span> (prefers-reduced-motion: reduce) {
+  <span class="tok-fn">.card</span> { transition: none; }
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Accessibility -->
+    <section aria-labelledby="a11y-h" class="section-gap">
+      <p class="section-label">Accessibility</p>
+      <h2 id="a11y-h">What I did and why</h2>
+      <div class="panel">
+        <ul>
+          <li>Color isn't the only signal — tags also have borders, and text labels are always present.</li>
+          <li>Focus outlines are high-contrast and visible; <code>:focus-visible</code> shows the ring for keyboard users only.</li>
+          <li>The hover lift uses <code>prefers-reduced-motion: reduce</code> to disable the transition for users who need it.</li>
+          <li>The theme toggle uses proper <code>role="tablist"</code> and <code>aria-selected</code> attributes.</li>
+          <li>All placeholder images include <code>alt</code> text that describes the visual content, not just its purpose.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Reflection -->
+    <section aria-labelledby="reflect-h" class="section-gap" style="margin-bottom:3rem;">
+      <p class="section-label">My reflection</p>
+      <h2 id="reflect-h">What I took away</h2>
+      <div class="reflection">
+        <p>The custom properties clicked for me when I tried the warm theme override. The HTML didn't change at all — I just wrapped it in a class and set new values. That's when I understood why design systems invest so much in naming tokens well at the start.</p>
+        <div class="reflection-row">
+          <div class="reflection-item">
+            <p><strong>What worked</strong><br>
+            The theme swap is instant, clean, and requires no JavaScript to switch colors.</p>
+          </div>
+          <div class="reflection-item">
+            <p><strong>Limitations</strong><br>
+            No light/dark mode preference yet — that would be the obvious next step.</p>
+          </div>
+          <div class="reflection-item">
+            <p><strong>Next steps</strong><br>
+            Add <code>prefers-color-scheme</code> support, container queries for nested components.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer role="contentinfo">
+    <div class="container" style="padding: 1.25rem 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .5rem;">
+      <small>© <span id="year"></span> Manshi Gyawali · CET138 ePortfolio</small>
+      <small class="help">← <a href="html.html">HTML</a> · <a href="bootstrap.html">Next: Bootstrap →</a></small>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const container = document.getElementById('card-container');
+    const motionNote = document.getElementById('motion-note');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) motionNote.textContent = 'Animations off (reduced motion)';
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        if (btn.dataset.theme === 'warm') {
+          container.classList.add('warm-theme');
+        } else {
+          container.classList.remove('warm-theme');
+        }
+      });
+    });
+
+    function copySnippet(btn) {
+      const code = btn.closest('.snippet-wrap').querySelector('code').innerText;
+      navigator.clipboard.writeText(code).then(() => {
+        btn.textContent = 'Copied!';
+        setTimeout(() => btn.textContent = 'Copy', 2000);
+      });
+    }
+  </script>
+</body>
+</html>

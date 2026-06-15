@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CET138 ePortfolio-Manshi Gyawali</title>
+  <meta name="description" content="A modern ePortfolio covering Full Stack, HTML, CSS, Bootstrap, and JavaScript — built for CET138." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="container">
+      <nav aria-label="Primary">
+        <a class="brand" href="index.html">
+          <span>Manshi Gyawali</span>
+        </a>
+        <ul role="list">
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="html/fullstack.html">Full Stack</a></li>
+          <li><a href="html/html.html">HTML</a></li>
+          <li><a href="html/css.html">CSS</a></li>
+          <li><a href="html/bootstrap.html">Bootstrap</a></li>
+          <li><a href="html/js.html">JavaScript</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-badge">
+        <span aria-hidden="true"></span>
+        CET138 · Full Stack Fundamentals
+      </div>
+      <h1>Hi, I'm <span class="underline">Manshi Gyawali</span> — learning to build the web from scratch.</h1>
+      <p>This portfolio walks through five core topics from CET138. Each page has a plain-English explanation, a working demo you can interact with right here in the browser, and an honest reflection on what I learned and where I'd push further.</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#topics">Explore the topics</a>
+        <a class="btn btn-secondary" href="#contact">Get in touch</a>
+      </div>
+
+      <div class="stats-row" aria-label="Portfolio at a glance">
+        <div class="stat"><span class="stat-number">5</span><span class="stat-label">Topics covered</span></div>
+        <div class="stat"><span class="stat-number">5</span><span class="stat-label">Live demos</span></div>
+        <div class="stat"><span class="stat-number">0</span><span class="stat-label">Frameworks (except Bootstrap page)</span></div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section aria-labelledby="about-h" class="section-gap">
+      <div class="grid cols-2">
+
+        <div class="panel">
+          <p class="section-label">What's inside</p>
+          <h2 id="about-h">Built to explain, not to impress</h2>
+          <p>Every page here follows the same format: concept first, then a hands-on demo, then a note on accessibility decisions, then a reflection. The goal is clarity over cleverness.</p>
+          <ul class="feature-list">
+            <li>Plain explanations — no jargon without context</li>
+            <li>Demos run entirely in your browser, no sign-ups</li>
+            <li>Keyboard navigation, skip links, and visible focus throughout</li>
+            <li>Honest reflections: what worked, what didn't, what comes next</li>
+          </ul>
+        </div>
+
+        <div class="panel">
+          <p class="section-label">How it's built</p>
+          <h2>Vanilla HTML, CSS, and JS</h2>
+          <p>No build tools, no bundlers, no frameworks on this page. The stylesheet is shared across all pages and written in plain CSS with custom properties for theming.</p>
+          <div class="notice mt-1" role="note">
+            This site respects keyboard navigation, high-contrast preferences, and <code>prefers-reduced-motion</code>. Bootstrap is used only on its dedicated demo page.
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section aria-labelledby="journey-h" class="section-gap">
+      <div class="section-heading">
+        <p class="section-label">Learning journey</p>
+        <h2 id="journey-h">A clearer path through each topic</h2>
+        <p>Each page now combines a plain-English explanation, a live demo, and a reflection so the ideas feel practical and easy to revisit.</p>
+      </div>
+      <div class="highlight-grid mt-2">
+        <article class="highlight-card">
+          <h3>Understand the concept</h3>
+          <p>I explain the “why” first, then show how the code works in the browser.</p>
+        </article>
+        <article class="highlight-card">
+          <h3>Try it live</h3>
+          <p>Every demo is interactive and works directly in the page without setup.</p>
+        </article>
+        <article class="highlight-card">
+          <h3>Reflect on progress</h3>
+          <p>Each topic closes with notes on what worked, what was tricky, and what to improve next.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Topic cards -->
+    <section id="topics" aria-labelledby="topics-h" class="section-gap">
+      <div class="section-heading">
+        <p class="section-label">The pages</p>
+        <h2 id="topics-h">Five topics, five demos</h2>
+        <p>Each page moves from explanation to interactive demo so the concepts feel approachable and practical.</p>
+      </div>
+      <div class="grid cols-3 mt-2">
+        <a class="topic-card" href="html/fullstack.html">
+          <span class="topic-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path d="M0 0h24v24H0z" fill="none" /><path fill="currentColor" d="M4 20v-3h4v3zm0-4v-4h4v4zm0-5V4h4v7zm6 9v-7h4v7zm0-8V8h4v4zm0-5V4h4v3zm6 13v-2h4v2zm0-3v-4h4v4zm0-5V4h4v8z" /></svg></span>
+          <div class="topic-title">Full Stack</div>
+          <div class="topic-desc">Trace a request from your browser to a server and back with a visual overview of the round trip.</div>
+        </a>
+
+        <a class="topic-card" href="html/html.html">
+          <span class="topic-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 32 32"><path d="M0 0h32v32H0z" fill="none" /><path fill="#e44f26" d="M5.902 27.201L3.655 2h24.69l-2.25 25.197L15.985 30z" /><path fill="#f1662a" d="m16 27.858l8.17-2.265l1.922-21.532H16z" /><path fill="#ebebeb" d="M16 13.407h-4.09l-.282-3.165H16V7.151H8.25l.074.83l.759 8.517H16zm0 8.027l-.014.004l-3.442-.929l-.22-2.465H9.221l.433 4.852l6.332 1.758l.014-.004z" /><path fill="#fff" d="M15.989 13.407v3.091h3.806l-.358 4.009l-3.448.93v3.216l6.337-1.757l.046-.522l.726-8.137l.076-.83zm0-6.256v3.091h7.466l.062-.694l.141-1.567l.074-.83z" /></svg>
+          <div class="topic-title">HTML</div>
+          <div class="topic-desc">Semantic elements, in-page navigation, accessible forms, and a polished layout without JavaScript.</div>
+        </a>
+
+        <a class="topic-card" href="html/css.html">
+          <span class="topic-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 128 128"><path d="M0 0h128v128H0z" fill="none" /><path fill="#1572b6" d="M18.814 114.123L8.76 1.352h110.48l-10.064 112.754l-45.243 12.543z" /><path fill="#33a9dc" d="m64.001 117.062l36.559-10.136l8.601-96.354h-45.16z" /><path fill="#fff" d="M64.001 51.429h18.302l1.264-14.163H64.001V23.435h34.682l-.332 3.711l-3.4 38.114h-30.95z" /><path fill="#ebebeb" d="m64.083 87.349l-.061.018l-15.403-4.159l-.985-11.03１H33.752l１.9３７ ２１．７１７l２８．３３１ ７．８６３l．０６３－．０１８z" /><path fill="#fff" d="m８１．１２７ ６４．６７５l－１．６６６ １８．５２２l－１５．４２６ ４．１６４v１４．３９l２８．３５４－７．８５８l．２０８－２．３３７l２．４０６－２６．８８１z" /><path fill="#ebebeb" d="M６４．０４８ ２３．４３５v１３．８３１H３０．６４l－．２７７－３．１０８l－．６３－７．０１２l－．３３１－３．７１１zm－．０４７ ２７．９９６v１３．８３１H４８．７９２l－．２７７－３．１０８l－．６３１－７．０１２l－．３３－３．７１１z" /></svg>
+          <div class="topic-title">CSS</div>
+          <div class="topic-desc">A responsive layout built with CSS Grid and Flexbox, using custom properties and media queries.</div>
+        </a>
+
+        <a class="topic-card" href="html/bootstrap.html">
+          <span class="topic-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 256 256"><path d="M0 0h256v256H0z" fill="none" /><g fill="none"><rect width="256" height="256" fill="url(#SVGtPi1tbIZ)" rx="60" /><g filter="url(#SVGdbVvXblu)"><path fill="url(#SVG5Sg75HMc)" d="M131.97 196.157c29.676 0 47.559-14.531 47.559-38.497c0-18.117-12.759-31.232-31.706-33.309v-.754c13.92-2.265 24.843-15.192 24.843-29.628c0-20.57-16.239-33.969-40.986-33.969H76v136.157zM97.653 77.267h28.807c15.66 0 24.553 6.983 24.553 19.627c0 13.493-10.343 21.041-29.096 21.041H97.653zm0 101.623v-44.819h28.613c20.494 0 31.127 7.548 31.127 22.268c0 14.719-10.343 22.551-29.87 22.551z" /><path stroke="#fff" stroke-width="2" d="M131.97 196.157c29.676 0 47.559-14.531 47.559-38.497c0-18.117-12.759-31.232-31.706-33.309v-.754c13.92-2.265 24.843-15.192 24.843-29.628c0-20.57-16.239-33.969-40.986-33.969H76v136.157zM97.653 77.267h28.807c15.66 0 24.553 6.983 24.553 19.627c0 13.493-10.343 21.041-29.096 21.041H97.653zm0 101.623v-44.819h28.613c20.494 0 31.127 7.548 31.127 22.268c0 14.719-10.343 22.551-29.87 22.551z" /></g><defs><linearGradient id="SVGtPi1tbIZ" x1="0" x2="256" y1="0" y2="256" gradientUnits="userSpaceOnUse"><stop stop-color="#9013fe" /><stop offset="1" stop-color="#6b11f4" /></linearGradient><linearGradient id="SVG5Sg75HMc" x1="85.793" x2="148.541" y1="68.962" y2="175.084" gradientUnits="userSpaceOnUse"><stop stop-color="#fff" /><stop offset="1" stop-color="#f1e5fc" /></linearGradient><filter id="SVGdbVvXblu" width="137.529" height="170.157" x="59" y="47" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix" /><feColorMatrix in="SourceAlpha" result="hardAlpha" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" /><feOffset dy="4" /><feGaussianBlur stdDeviation="8" /><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.15 0" /><feBlend in2="BackgroundImageFix" result="effect1_dropShadow_158_100" /><feBlend in="SourceGraphic" in2="effect1_dropShadow_158_100" result="shape" /></filter></defs></g></svg>
+          <div class="topic-title">Bootstrap</div>
+          <div class="topic-desc">A clean, responsive landing page built with Bootstrap 5.3 and utility-driven components.</div>
+        </a>
+
+        <a class="topic-card" href="html/js.html">
+          <span class="topic-icon"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path d="M0 0h24v24H0z" fill="none" /><path fill="currentColor" d="M6 3a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3h12a3 3 0 0 0 3-3V6a3 3 0 0 0-3-3zm7.334 13.055q1.08.87 2.156.858q.66 0 1.012-.242a.75.75 0 0 0 .341-.66a.97.97 0 0 0-.34-.748q-.352-.307-1.332-.616q-1.177-.34-1.815-.88q-.626-.54-.638-1.507q0-.913.792-1.529q.77-.616 1.97-.616q1.672 0 2.683.814l-.77 1.199a2.6 2.6 0 0 0-.935-.462a3.2 3.2 0 0 0-.946-.165q-.57 0-.913.209q-.34.21-.34.55q0 .374.417.638q.42.254 1.43.561q1.221.363 1.738.968t.517 1.54q0 .957-.737 1.65q-.726.682-2.112.715q-1.815 0-3.036-1.089zm-5.53.638q.352.22.847.22q.517 0 .858-.297q.34-.308.341-1.067v-5.302h1.485v5.588q-.033 1.298-.748 1.87a2.5 2.5 0 0 1-.891.484a3.3 3.3 0 0 1-.935.143q-.825 0-1.463-.286q-.682-.307-1.144-1.089l1.034-.847q.285.385.616.583" /></svg>
+          <div class="topic-title">JavaScript</div>
+          <div class="topic-desc">A dynamic to-do list app with add, edit, and delete functionality in a simple interface.</div>
+        </a>
+      </div>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-h" class="section-gap contact-section">
+      <div class="grid cols-2">
+        <div class="panel contact-intro">
+          <p class="section-label">Get in touch</p>
+          <h2 id="contact-h">A simple contact form with a polished feel</h2>
+          <p>This demo shows proper labels, grouped fields, and accessible form behavior without sending any data anywhere.</p>
+          <ul class="feature-list">
+            <li>Clear labels and keyboard-friendly controls</li>
+            <li>No backend required for the demo</li>
+            <li>Gentle visual feedback when you submit</li>
+          </ul>
+        </div>
+
+        <div class="panel">
+          <form action="#" method="post" aria-describedby="contact-desc" novalidate>
+            <p id="contact-desc" class="help mb-1">Required fields are marked. Nothing is submitted to a server.</p>
+
+            <div class="form-field">
+              <label for="c-name">Name <span aria-hidden="true">*</span></label>
+              <input id="c-name" name="name" type="text" autocomplete="name" required placeholder="Your name" />
+            </div>
+
+            <div class="form-field">
+              <label for="c-email">Email <span aria-hidden="true">*</span></label>
+              <input id="c-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com" />
+            </div>
+
+            <div class="form-field">
+              <label for="c-msg">Message <span aria-hidden="true">*</span></label>
+              <textarea id="c-msg" name="message" rows="4" required placeholder="Write your message here…"></textarea>
+            </div>
+
+            <button type="submit">Send message</button>
+            <p class="help mt-1">Clicking Send shows a confirmation alert and resets the form.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container site-footer-inner">
+      <small>© <span id="year"></span> Manshi Gyawali · CET138 ePortfolio</small>
+      <small class="help">Built with HTML, CSS & a little JS · No frameworks</small>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    document.querySelector('form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      alert('Thanks for the message! (This is a demo — no data was sent.)');
+      this.reset();
+    });
+  </script>
+</body>
+</html>
